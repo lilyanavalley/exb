@@ -1,0 +1,14 @@
+
+[package]
+name = "editor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fyrox = { workspace = true }
+fyroxed_base = { workspace = true }
+exb = { path = "../game", optional = true }
+
+[features]
+default = ["exb", "fyroxed_base/default"]
+dylib = ["exb", "fyroxed_base/dylib_engine"]

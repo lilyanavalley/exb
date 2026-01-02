@@ -1,0 +1,221 @@
+
+# Processes that may be stealing attention
+# If these are observed running, it may indicate the user is not focused on the game.
+# name = Process name (as appears in system process list)
+# impact = A float value (0.0 to 1.0) indicating how much this process affects attention.
+# observation = A list of observation types that this process affects.
+
+[[ProcessSources]]
+name = "Spotify"
+impact = 0.9
+observation = ["media_playback"]
+exclusion= ["unfocused"]
+
+[[ProcessSources]]
+name = "AppleMusic"
+impact = 0.9
+observation = ["media_playback"]
+exclusion= ["unfocused"]
+
+[[ProcessSources]]
+name = "VLC"
+impact = 0.8
+observation = ["media_playback"]
+exclusion= ["unfocused"]
+
+[[ProcessSources]]
+name = "iTunes"
+impact = 0.8
+observation = ["media_playback"]
+exclusion= ["unfocused"]
+
+[[ProcessSources]]
+name = "QuickTime Player"
+impact = 0.8
+observation = ["media_playback"]
+exclusion= ["unfocused"]
+
+[[ProcessSources]]
+name = "Discord"
+impact = 0.5
+observation = ["mic_active"]
+
+[[ProcessSources]]
+name = "Telegram"
+impact = 0.5
+observation = ["mic_active"]
+
+[[ProcessSources]]
+name = "Chrome"
+impact = 0.2
+observation = ["browser_media_activity"]
+
+[[ProcessSources]]
+name = "Firefox"
+impact = 0.2
+observation = ["browser_media_activity"]
+
+# Keywords in process names that may indicate distraction.
+# If a process name contains these keywords, it may indicate the user is not focused on the game.
+
+[[ProcessSources]]
+by_keyword = "chat"
+impact = 0.6
+observation = ["mic_active"]
+
+[[ProcessSources]]
+by_keyword = "message"
+impact = 0.6
+observation = ["mic_active"]
+
+[[ProcessSources]]
+by_keyword = "tweet"
+impact = 0.6
+
+[[ProcessSources]]
+by_keyword = "watch"
+impact = 0.7
+observation = ["media_playback"]
+
+[[ProcessSources]]
+by_keyword = "listen"
+impact = 0.8
+observation = ["media_playback"]
+
+[[ProcessSources]]
+by_keyword = "stream"
+impact = 0.8
+observation = ["media_playback"]
+
+[[ProcessSources]]
+by_keyword = "video"
+impact = 0.8
+observation = ["media_playback"]
+
+[[ProcessSources]]
+by_keyword = "movie"
+impact = 0.9
+observation = ["media_playback"]
+
+[[ProcessSources]]
+by_keyword = "episode"
+impact = 0.9
+observation = ["media_playback"]
+
+
+# Network connections that may indicate distraction.
+# If these URLs are accessed, it may indicate the user is not focused on the game.
+
+[[NetworkSources]]
+by_domain = [
+    # Video streaming
+    "vlc://",
+    "youtube.com",
+    "youtu.be",
+    "twitch.tv",
+    "netflix.com",
+    "hulu.com",
+    "disneyplus.com",
+    "primevideo.com",
+    "hbomax.com",
+    "crunchyroll.com",
+    "funimation.com",
+    "peacocktv.com",
+    "paramountplus.com",
+    "pornhub.com",
+    "xvideos.com",
+    "redtube.com",
+    "youporn.com",
+    "xhamster.com",
+    "xnxx.com",
+    "brazzers.com",
+    "onlyfans.com",
+    "chaturbate.com",
+]
+impact = 0.9
+
+[[NetworkSources]]
+by_domain = [
+    # Music
+    "open.spotify.com",
+    "music.apple.com",
+    "pandora.com",
+    "bandcamp.com",
+    "soundcloud.com",
+    "audible.com",
+    "podcasts.apple.com",
+    "itunes.apple.com",
+]
+impact = 0.8
+
+[[NetworkSources]]
+by_domain = [
+    # Social media
+    "facebook.com",
+    "twitter.com",
+    "instagram.com",
+    "tiktok.com",
+    "reddit.com",
+    "x.com",
+    "pinterest.com",
+    "tumblr.com",
+    "snapchat.com",
+    "linkedin.com",
+    "vk.com",
+    "weibo.com",
+    "qq.com",
+    "e621.net",
+    "e926.net",
+    "deviantart.com",
+    "pixiv.net",
+    "artstation.com",
+    "behance.net",
+    "dribbble.com",
+    "furaffinity.net",
+    "newgrounds.com",
+]
+impact = 0.6
+
+[[NetworkSources]]
+by_domain = [
+    # Communication
+    "discord.com",
+    "telegram.org",
+    "slack.com",
+    "zoom.us",
+]
+impact = 0.3
+
+[[NetworkSources]]
+by_domain = [
+    # Reading
+    "medium.com",
+    "wikipedia.org",
+    "nytimes.com",
+    "bbc.com",
+    "ao3.org",
+    "archiveofourown.org",
+    "fanfiction.net",
+]
+impact = 0.1
+
+# General observation parameters
+
+[Parameters]
+# ALT + TAB observation parameters
+alt_tab_leave_threshold_seconds = 5.0 # Time spent away from game to trigger observation
+alt_tab_enter_threshold_seconds = 8.0 # Time spent back in game to clear observation
+alt_tab_factor = 0.7 # Impact factor when ALT + TAB observation is active
+
+focus_loss_threshold_seconds = 3.0 # Time spent unfocused to trigger observation
+focus_gain_threshold_seconds = 5.0 # Time spent focused to clear observation
+focus_factor = 0.5 # Impact factor when focus loss observation is active
+
+process_check_interval_seconds = 10.0 # Interval to check for distracting processes
+network_check_interval_seconds = 15.0 # Interval to check for distracting network activity
+process_steal_factor = 0.6 # Impact factor per distracting process observed
+network_steal_factor = 0.6 # Impact factor per distracting network activity observed
+
+distractions_multiplier = 1.0 # Multiplier for total distraction impact
+focus_multiplier = 0.5 # Multiplier for total focus impact
+

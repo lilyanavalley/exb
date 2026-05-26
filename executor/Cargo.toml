@@ -7,7 +7,11 @@ edition = "2021"
 [dependencies]
 fyrox = { workspace = true }
 exb = { path = "../game", optional = true }
+tracing = { workspace = true }
+tracing-tracy = { workspace = true, optional = true }
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
 
 [features]
 default = ["exb"]
 dylib = ["fyrox/dylib"]
+tracy = ["dep:tracing-tracy"]

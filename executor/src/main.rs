@@ -1,9 +1,37 @@
+
 //! Executor with your game connected to it as a plugin.
+
 use fyrox::engine::executor::Executor;
 use fyrox::core::log::Log;
+use tracing::{ instrument, trace};
+#[cfg(feature = "tracy")]
+use tracing_tracy::TracyLayer;
+use tracing_subscriber::prelude::*;
 
+
+#[instrument]
 fn main() {
+
     Log::set_file_name("exb.log");
+
+    #[cfg(not(feature = "tracy"))]
+    {
+        let _tracing = tracing::subscriber::set_global_default(
+            tracing_subscriber::registry()
+            .with(tracing_subscriber::fmt::layer()),
+        ).expect("Failed to set global default subscriber");
+        trace!("Tracy profiling is disabled.");
+    }
+    #[cfg(feature = "tracy")]
+    {
+    
+        let _tracing = tracing::subscriber::set_global_default(
+            tracing_subscriber::registry()
+            .with(tracing_subscriber::fmt::layer())
+            .with(TracyLayer::default()),
+        ).expect("Failed to set global default subscriber");
+        
+    }
 
     let mut executor = Executor::new();
    
